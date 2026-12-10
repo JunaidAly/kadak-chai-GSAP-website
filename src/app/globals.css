@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Kadak Chai design tokens */
+@theme {
+  --color-cream: #F2E8DA;
+  --color-ink: #2B1D14;
+  --color-terracotta: #B5541C;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* SplitText masks clip overflow; pad them so tight leading doesn't cut descenders (g, y, p). */
+.split-word-mask {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+/* Footer wordmark: Fraunces' space is too thin at this size */
+.footer-wordmark { word-spacing: 0.12em; }
+
+/* Preloader bar */
+@keyframes loader {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-cream);
+}
